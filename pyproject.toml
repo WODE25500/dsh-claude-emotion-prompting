@@ -1,0 +1,17 @@
+[project]
+name = "dsh-claude-emotion-prompting"
+version = "1.0.0"
+description = "DSH skill: Emotional Intelligence Prompting (EIP) — work with how LLMs process information."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+dsh-eip-fetch = "connectors.fetch_assets:main"
+
+[tool.setuptools]
+# The SKILL.md is a markdown asset loaded by DSH (not packaged). The connectors
+# directory is the only Python package (ships the `dsh-eip-fetch` script).
+packages = ["connectors"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
